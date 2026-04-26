@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>買取店ホームページ 制作提案書 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0D0C0A;
+  --bg-mid: #161410;
+  --bg-light: #201E18;
+  --orange: #C8781A;
+  --orange-light: rgba(200,120,26,0.12);
+  --orange-border: rgba(200,120,26,0.3);
+  --orange-bright: #E09030;
+  --cream: #F5EFE0;
+  --warm: #EDE3CF;
+  --white: #FAF7F0;
+  --gray: #7A7060;
+  --stone: #3A3528;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--white); overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding:80px 28px 64px; position:relative; overflow:hidden;
+  background:var(--bg-mid);
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(200,120,26,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-line-top {
+  position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--orange), transparent);
+}
+.hero-line-left {
+  position:absolute; top:0; left:60px; width:1px; height:80px;
+  background:linear-gradient(to bottom, var(--orange), transparent);
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--orange-border); background:var(--orange-light);
+  padding:5px 16px; font-family:'DM Mono',monospace;
+  font-size:10px; color:var(--orange-bright); letter-spacing:0.14em;
+  text-transform:uppercase; margin-bottom:36px; width:fit-content;
+}
+
+.hero-concept {
+  font-family:'Noto Serif JP',serif;
+  font-size:11px; color:var(--orange); letter-spacing:0.3em;
+  margin-bottom:20px; font-weight:400;
+}
+
+.hero h1 {
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(28px,7vw,58px); font-weight:900;
+  color:var(--white); line-height:1.3; margin-bottom:6px;
+  letter-spacing:0.04em;
+}
+
+.hero h1 .highlight { color:var(--orange-bright); }
+
+.hero-en {
+  font-family:'DM Mono',monospace; font-size:11px;
+  color:rgba(255,255,255,0.2); letter-spacing:0.15em; margin-bottom:28px;
+}
+
+.hero-divider {
+  width:40px; height:1px;
+  background:linear-gradient(90deg, var(--orange), transparent);
+  margin-bottom:28px;
+}
+
+.hero-sub {
+  font-size:13px; color:rgba(255,255,255,0.45); line-height:1.9;
+  max-width:480px; margin-bottom:44px; font-weight:300;
+}
+
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:rgba(255,255,255,0.07); max-width:400px;
+}
+.stat { background:rgba(255,255,255,0.03); padding:16px 10px; text-align:center; }
+.stat-val {
+  display:block; font-family:'Noto Serif JP',serif;
+  font-size:20px; font-weight:700; color:var(--orange-bright);
+  line-height:1; margin-bottom:5px;
+}
+.stat-label { font-size:10px; color:rgba(255,255,255,0.3); font-family:'DM Mono',monospace; line-height:1.4; }
+
+/* SECTION */
+.section { padding:72px 28px; }
+.sec-label {
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--orange);
+  letter-spacing:0.18em; text-transform:uppercase; margin-bottom:10px;
+}
+.sec-title {
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(22px,5vw,34px); font-weight:900;
+  line-height:1.35; margin-bottom:6px; letter-spacing:0.02em;
+}
+.sec-title-en {
+  font-family:'DM Mono',monospace; font-size:11px;
+  color:rgba(255,255,255,0.2); letter-spacing:0.12em; margin-bottom:18px;
+  display:block;
+}
+.sec-body { font-size:14px; line-height:1.9; color:rgba(255,255,255,0.45); font-weight:300; }
+
+/* 「観る」SECTION */
+.philosophy { background:var(--bg-light); }
+
+.philosophy-quote {
+  margin-top:28px; padding:28px 24px;
+  border:1px solid var(--orange-border); background:var(--orange-light);
+  position:relative;
+}
+.philosophy-quote::before {
+  content:'"'; position:absolute; top:-20px; left:20px;
+  font-family:'Noto Serif JP',serif; font-size:60px;
+  color:var(--orange); line-height:1; opacity:0.5;
+}
+.philosophy-quote p {
+  font-family:'Noto Serif JP',serif; font-size:16px; font-weight:700;
+  color:var(--orange-bright); line-height:1.8; text-align:center;
+  letter-spacing:0.08em;
+}
+.philosophy-quote .quote-sub {
+  font-family:'Noto Sans JP',sans-serif; font-size:12px;
+  color:rgba(200,120,26,0.6); font-weight:300; margin-top:8px;
+  text-align:center; letter-spacing:0.04em;
+}
+
+.philosophy-points { display:flex; flex-direction:column; gap:12px; margin-top:24px; }
+.philosophy-point {
+  display:grid; grid-template-columns:32px 1fr; gap:14px;
+  padding:16px 18px; background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06); border-left:2px solid var(--orange); align-items:start;
+}
+.pp-icon { font-size:18px; text-align:center; margin-top:2px; }
+.philosophy-point h3 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:4px; }
+.philosophy-point p { font-size:12px; color:rgba(255,255,255,0.4); line-height:1.7; }
+
+/* PAGE STRUCTURE */
+.pages { background:var(--bg); }
+.pages-list { display:flex; flex-direction:column; gap:1px; margin-top:28px; background:rgba(255,255,255,0.06); }
+.page-item {
+  background:var(--bg-mid); padding:16px 20px;
+  display:grid; grid-template-columns:28px 1fr auto; gap:14px; align-items:start;
+  transition:background 0.15s;
+}
+.page-item:hover { background:var(--bg-light); }
+.page-num {
+  font-family:'DM Mono',monospace; font-size:12px;
+  color:var(--orange); opacity:0.6; margin-top:2px;
+}
+.page-item h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.page-item p { font-size:12px; color:rgba(255,255,255,0.35); line-height:1.5; }
+.page-badge {
+  font-family:'DM Mono',monospace; font-size:9px; padding:2px 7px;
+  white-space:nowrap; margin-top:2px;
+}
+.page-badge.key { color:var(--orange-bright); background:var(--orange-light); border:1px solid var(--orange-border); }
+.page-badge.tech { color:#70D0B0; background:rgba(112,208,176,0.1); border:1px solid rgba(112,208,176,0.25); }
+
+/* TECH */
+.tech { background:var(--bg-light); }
+.tech-box {
+  margin-top:28px; border:1px solid var(--orange-border);
+  background:var(--bg-mid); position:relative; overflow:hidden;
+}
+.tech-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--orange), var(--orange-bright), transparent);
+}
+.tech-header { padding:18px 22px; border-bottom:1px solid rgba(255,255,255,0.06); }
+.tech-header h3 { font-size:15px; font-weight:700; color:var(--white); margin-bottom:4px; }
+.tech-header p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:0.08em; }
+.tech-options { padding:16px 22px; display:flex; flex-direction:column; gap:12px; }
+.tech-option {
+  padding:14px 16px; background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06); border-radius:2px;
+}
+.tech-option-label {
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--orange);
+  letter-spacing:0.1em; margin-bottom:6px; display:block;
+}
+.tech-option h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:4px; }
+.tech-option p { font-size:12px; color:rgba(255,255,255,0.4); line-height:1.7; }
+.tech-note {
+  margin:0 22px 18px; padding:12px 14px;
+  background:var(--orange-light); border:1px solid var(--orange-border);
+  font-size:12px; color:var(--orange-bright); line-height:1.7;
+}
+
+/* DESIGN */
+.design { background:var(--bg); }
+.design-preview {
+  margin-top:24px; border:1px solid var(--stone);
+  background:var(--bg-light); padding:24px; position:relative;
+}
+.design-preview-label {
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--orange);
+  letter-spacing:0.12em; margin-bottom:16px;
+}
+.design-colors { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+.color-chip { display:flex; align-items:center; gap:8px; }
+.color-swatch { width:28px; height:28px; border-radius:2px; }
+.color-name { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.5); }
+
+.design-points { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+.design-point {
+  display:grid; grid-template-columns:30px 1fr; gap:12px;
+  padding:14px 16px; background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06); align-items:start;
+}
+.d-icon { font-size:17px; text-align:center; margin-top:1px; }
+.design-point h3 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.design-point p { font-size:12px; color:rgba(255,255,255,0.4); line-height:1.7; }
+
+/* PROCESS */
+.process { background:var(--bg-light); }
+.process-steps { display:flex; flex-direction:column; margin-top:28px; }
+.step { display:grid; grid-template-columns:42px 1fr; gap:12px; padding-bottom:22px; }
+.step:last-child { padding-bottom:0; }
+.step-left { display:flex; flex-direction:column; align-items:center; }
+.step-num {
+  width:32px; height:32px; border:1px solid var(--orange-border);
+  background:var(--orange-light); display:flex; align-items:center; justify-content:center;
+  font-family:'DM Mono',monospace; font-size:12px; color:var(--orange-bright); flex-shrink:0;
+}
+.step-line { width:1px; flex:1; background:var(--stone); margin-top:6px; }
+.step:last-child .step-line { display:none; }
+.step-content { padding-top:4px; }
+.step-content h3 { font-size:14px; font-weight:700; color:var(--white); margin-bottom:4px; }
+.step-content p { font-size:13px; color:rgba(255,255,255,0.4); line-height:1.7; }
+.step-duration {
+  display:inline-block; font-family:'DM Mono',monospace; font-size:10px;
+  color:var(--orange); background:var(--orange-light); padding:2px 8px; margin-top:6px;
+}
+
+/* PORTFOLIO */
+.portfolio { background:var(--bg); padding:72px 28px; }
+.portfolio-links { display:flex; flex-direction:column; gap:1px; margin-top:24px; background:rgba(255,255,255,0.06); }
+.portfolio-link {
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--bg-mid); padding:16px 20px; text-decoration:none; transition:background 0.2s;
+}
+.portfolio-link:hover { background:var(--bg-light); }
+.portfolio-link h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.portfolio-link p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); }
+.p-arrow { color:var(--orange); font-size:16px; }
+
+/* CTA */
+.cta { background:var(--bg-mid); padding:72px 28px; text-align:center; }
+.cta-box {
+  background:var(--bg-light); border:1px solid rgba(255,255,255,0.08);
+  padding:36px 24px; margin-top:28px; position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:1px; background:linear-gradient(90deg, transparent, var(--orange), transparent);
+}
+.cta-name {
+  font-family:'Noto Serif JP',serif; font-size:22px; font-weight:900;
+  color:var(--white); margin-bottom:4px;
+}
+.cta-role { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); margin-bottom:20px; }
+.cta-divider { height:1px; background:rgba(255,255,255,0.08); margin:18px 0; }
+.cta-message { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.9; }
+
+footer { background:var(--bg); border-top:1px solid rgba(255,255,255,0.05); padding:18px 28px; text-align:center; }
+footer p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.15); }
+
+/* PC */
+@media (min-width:768px) {
+  .hero { padding:100px 64px; }
+  .section,.portfolio,.cta { padding:96px 64px; }
+  .philosophy-points { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .design-points { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .process-steps { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .step { padding-bottom:0; }
+  .portfolio-links { display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .cta-box { max-width:520px; margin:28px auto 0; padding:48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-line-top"></div>
+  <div class="hero-line-left"></div>
+  <div class="hero-badge">SHI:Design 様　制作提案書</div>
+  <div class="hero-concept">観る、ということ。</div>
+  <h1>「信頼・納得・安心」を<br><span class="highlight">デザインに宿す</span>、<br>買取店HPを。</h1>
+  <div class="hero-en">Homepage Proposal / Kaitori Shop</div>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">価格だけでなく、その品物に込められた想いや背景まで「観る」——そのブランド哲学をウェブサイトで体現するために、Kairosがご提案します。</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">3P+</span><span class="stat-label">ページ構成案</span></div>
+    <div class="stat"><span class="stat-val">API</span><span class="stat-label">金相場自動更新<br>対応</span></div>
+    <div class="stat"><span class="stat-val">6/14</span><span class="stat-label">納期目安<br>対応可</span></div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section philosophy">
+  <div class="sec-label">Brand Philosophy</div>
+  <h2 class="sec-title">「観る」という思想を、<br>サイトで体現する。</h2>
+  <span class="sec-title-en">Translating concept into design</span>
+  <p class="sec-body">SHI:Design様のブランド思想を拝読し、単なる買取店HPではないと感じました。「見る」ではなく「観る」——この一言に込められた姿勢をデザイン・構成・言葉で表現することが、このサイトの核心だと考えます。</p>
+
+  <div class="philosophy-quote">
+    <p>観ることに真剣です。<br>私たちは状態だけでなく、<br>その品に込められた想い・背景・未来まで観ます。</p>
+    <p class="quote-sub">— SHI:Design ブランド思想より</p>
+  </div>
+
+  <div class="philosophy-points">
+    <div class="philosophy-point">
+      <div class="pp-icon">🔍</div>
+      <div>
+        <h3>FVで「観る姿勢」を即座に伝える</h3>
+        <p>トップページのファーストビューで、価格だけでなく「想い・背景・未来まで観る」というブランドの差別化を一目で伝えるコピー設計を行います。</p>
+      </div>
+    </div>
+    <div class="philosophy-point">
+      <div class="pp-icon">🤝</div>
+      <div>
+        <h3>「信頼・納得・安心」をUXに落とす</h3>
+        <p>買取フローの透明性・スタッフの姿勢・よくある質問の充実など、お客様が「ここなら安心」と感じる導線設計を優先します。</p>
+      </div>
+    </div>
+    <div class="philosophy-point">
+      <div class="pp-icon">💎</div>
+      <div>
+        <h3>高級感×信頼感のデザイントーン</h3>
+        <p>参考サイト（kingram-liquor.jp）のようなダーク×オレンジの高品質トーンで、「値踏み感」ではなく「大切に扱われる感」を演出します。</p>
+      </div>
+    </div>
+    <div class="philosophy-point">
+      <div class="pp-icon">📢</div>
+      <div>
+        <h3>「売らない」という選択肢も見せる</h3>
+        <p>時には「売らない」という選択も提示するブランド哲学を、よくある質問や買取フローのコピーに自然に込めます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGES -->
+<section class="section pages">
+  <div class="sec-label">Page Structure</div>
+  <h2 class="sec-title">ページ構成案</h2>
+  <span class="sec-title-en">Proposed site structure</span>
+  <p class="sec-body">必要なページをすべて網羅しつつ、「観る」哲学が自然に伝わる構成をご提案します。</p>
+  <div class="pages-list">
+    <div class="page-item">
+      <div class="page-num">01</div>
+      <div><h4>トップページ</h4><p>ブランド哲学・サービス概要・各ページへの導線。FVでコンセプトを全面に</p></div>
+      <span class="page-badge key">KEY</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">02</div>
+      <div><h4>金相場ページ</h4><p>リアルタイム自動更新。API連携またはスクレイピングで最新相場を表示</p></div>
+      <span class="page-badge tech">AUTO</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">03</div>
+      <div><h4>アクセス（店舗情報）</h4><p>Googleマップ埋め込み・営業時間・駐車場情報など</p></div>
+      <span class="page-badge key">必須</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">04</div>
+      <div><h4>買取実績</h4><p>更新可能な仕様で、実績を積み重ねるコンテンツ資産に</p></div>
+      <span class="page-badge key">推奨</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">05</div>
+      <div><h4>選ばれる理由</h4><p>「観る」哲学・スタッフの姿勢・他社との違いを明示</p></div>
+      <span class="page-badge key">推奨</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">06</div>
+      <div><h4>よくあるご質問</h4><p>不安を先回りして解消。「売らない」選択肢も自然に提示</p></div>
+      <span class="page-badge key">推奨</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">07</div>
+      <div><h4>買取品目一覧</h4><p>取り扱いジャンルを一覧化し、検索流入も意識した設計</p></div>
+      <span class="page-badge key">推奨</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">08</div>
+      <div><h4>コラム（ブログ機能）</h4><p>WordPress投稿機能で更新可能。SEO・信頼醸成に有効</p></div>
+      <span class="page-badge key">推奨</span>
+    </div>
+    <div class="page-item">
+      <div class="page-num">09</div>
+      <div><h4>お問い合わせ</h4><p>公式LINE連携＋電話導線＋フォームの三本立て</p></div>
+      <span class="page-badge key">必須</span>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="section tech">
+  <div class="sec-label">Technical Solution</div>
+  <h2 class="sec-title">金相場自動更新の<br>実装方針</h2>
+  <span class="sec-title-en">Auto price update / API or scraping</span>
+  <p class="sec-body">金相場の自動更新については、実装方法をヒアリング後に最適なご提案をします。現時点での2つの方針をご説明します。</p>
+  <div class="tech-box">
+    <div class="tech-header">
+      <h3>金相場自動更新 実装方針</h3>
+      <p>どちらの方法も対応可能です</p>
+    </div>
+    <div class="tech-options">
+      <div class="tech-option">
+        <span class="tech-option-label">OPTION A — API連携</span>
+        <h4>金属相場APIを利用した自動更新</h4>
+        <p>外部APIサービス（例：metals-api等）からリアルタイムデータを取得し、WordPressに自動表示。信頼性が高く安定した運用が可能です。APIの利用料が別途発生する場合があります。</p>
+      </div>
+      <div class="tech-option">
+        <span class="tech-option-label">OPTION B — スクレイピング</span>
+        <h4>既存サイトからデータ取得・自動更新</h4>
+        <p>指定サイトのデータを定期取得してWordPressに反映。コストを抑えられますが、取得元サイトの仕様変更に影響を受ける場合があります。実装方法はヒアリング後に確定します。</p>
+      </div>
+    </div>
+    <div class="tech-note">
+      ※どちらの方法が適切かは、対象データ・更新頻度・予算を確認のうえご提案します。簡単でOKとのことですので、まずは要件をお伺いできればと思います。
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section class="section design">
+  <div class="sec-label">Design Direction</div>
+  <h2 class="sec-title">デザインの方針</h2>
+  <span class="sec-title-en">Dark luxury × Trust × Orange accent</span>
+  <p class="sec-body">参考サイト（kingram-liquor.jp）のようなダーク×オレンジの高級感ある設計を基本に、「信頼・納得・安心」を感じられるデザインを目指します。</p>
+
+  <div class="design-preview">
+    <div class="design-preview-label">COLOR PALETTE</div>
+    <div class="design-colors">
+      <div class="color-chip"><div class="color-swatch" style="background:#0D0C0A;border:1px solid rgba(255,255,255,0.1)"></div><span class="color-name">#0D0C0A — ベース</span></div>
+      <div class="color-chip"><div class="color-swatch" style="background:#C8781A"></div><span class="color-name">#C8781A — オレンジ</span></div>
+      <div class="color-chip"><div class="color-swatch" style="background:#FAF7F0;border:1px solid rgba(255,255,255,0.2)"></div><span class="color-name">#FAF7F0 — クリーム</span></div>
+    </div>
+    <div class="design-points">
+      <div class="design-point">
+        <div class="d-icon">🌑</div>
+        <div><h3>ダーク基調で高級感・信頼感を演出</h3><p>暗いベースカラーで「値踏み感」ではなく「丁寧に扱われる場所」という印象を作ります。</p></div>
+      </div>
+      <div class="design-point">
+        <div class="d-icon">🟠</div>
+        <div><h3>オレンジアクセントで温かみと活気を</h3><p>ご希望のオレンジ系カラーをCTA・見出し・アクセントに使用。参考サイトのトーンと一致します。</p></div>
+      </div>
+      <div class="design-point">
+        <div class="d-icon">✍️</div>
+        <div><h3>コピーライティングでコンセプトを体現</h3><p>「観る」哲学をFV・各セクションの言葉に自然に込め、読んでいるだけでブランド感が伝わる構成に。</p></div>
+      </div>
+      <div class="design-point">
+        <div class="d-icon">📱</div>
+        <div><h3>スマホ対応・SEO内部対策込み</h3><p>レスポンシブ対応・メタ情報・見出し構造・表示速度最適化まで標準実装します。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process">
+  <div class="sec-label">Process</div>
+  <h2 class="sec-title">進め方の流れ</h2>
+  <span class="sec-title-en">4 steps / Launch by June 14</span>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-left"><div class="step-num">01</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>ヒアリング・要件確定</h3>
+        <p>ページ構成・コンセプト表現・金相場更新方法・LINE連携の詳細をオンラインで確認します。</p>
+        <span class="step-duration">〜3〜5日</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">02</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>デザイン案の提示・確認</h3>
+        <p>参考サイトを踏まえたダーク×オレンジのデザイン案を提示。ご確認・修正後に実装へ。</p>
+        <span class="step-duration">〜1〜2週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">03</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>WordPress構築・機能実装</h3>
+        <p>コーディング・金相場自動更新・LINE連携・Googleマップ・SEO設定まで一貫対応。</p>
+        <span class="step-duration">〜2〜3週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">04</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>確認・修正・6月14日納品</h3>
+        <p>各デバイスでの表示・機能動作確認後、修正対応して納品。管理画面の操作説明も行います。</p>
+        <span class="step-duration">〜1週間</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">実績・ポートフォリオ</h2>
+  <span class="sec-title-en" style="color:rgba(255,255,255,0.2);display:block;margin-bottom:24px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;">Our works</span>
+  <div class="portfolio-links">
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>Webサイト・HP実装実績</h4><p>writeful.academy</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>LP・コーポレートサイト実績</h4><p>kairos-portfolio</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://shibue-shoten.github.io/shibue320/index.html" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>コーポレートサイト実績</h4><p>shibue-shoten</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <h2 class="sec-title" style="text-align:center">まず、お話しさせてください。</h2>
+  <span style="display:block;font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:0.12em;text-align:center;margin-bottom:20px;">Let's talk first</span>
+  <p class="sec-body" style="text-align:center;max-width:460px;margin:0 auto">「観る」というブランド哲学をウェブで体現するために、ぜひ一度ご相談させてください。6月14日の納品に向けたスケジュールもご提示できます。</p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">「観る」という思想をホームページで体現したいというお考えに強く共感しました。ブランド価値をデザイン・言葉・導線で表現することを得意としております。ぜひご一緒できますと幸いです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for SHI:Design様</p>
+</footer>
+
+</body>
+</html>
